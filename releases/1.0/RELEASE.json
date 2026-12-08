@@ -1,0 +1,23 @@
+{
+  "name": "互欧巴 · 幻想具象化对决",
+  "version": "1.0.0",
+  "displayVersion": "1.0",
+  "releaseDate": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "basedOnDevelopmentVersion": "2.2.0",
+  "status": "User-designated 1.0 source baseline",
+  "entry": "README.md",
+  "aiHandoff": "AI_HANDOFF.md",
+  "scope": "Current pose-to-power application, source, tests, static assets, bundled vision runtime/model, and production build",
+  "excluded": [
+    "node_modules",
+    "runtime processes, tunnel binaries and temporary URLs",
+    "machine caches and logs",
+    "unrelated sibling projects and superseded prototypes"
+  ],
+  "cameraDefault": "off; no camera used for this packaging task",
+  "archiveName": "互欧巴-1.0-完整源码.zip",
+  "archiveRoot": "huouba-1.0/",
+  "manifest": "MANIFEST.sha256",
+  "verification": "verification.json"
+}

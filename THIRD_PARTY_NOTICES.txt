@@ -1,0 +1,30 @@
+互欧巴 — 来源与第三方依赖说明
+
+项目名称和现有示例流派沿用用户指定概念。此文件记录来源，不为第三方内容授予新的许可。
+
+素材：
+• public/portraits/studio.jpg、studio-depth.jpg：来自用户指定的参考仓库 https://github.com/xiaopu-ai/3d-avatar-gesture-lab
+• public/portraits/camera.png、athlete.jpg.png：此前本项目提案生成的演示素材。
+• 五流派装扮和特效是本项目程序化概念表达；正式对外发行时按产品决策处理名称和素材权利。
+
+已随包保存的姿态运行资源：
+• @mediapipe/tasks-vision 0.10.18 的 JS / WASM；恢复脚本为 scripts/prepare-vision.mjs。
+• pose_landmarker_lite.task 来源：https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+
+通过包管理器安装的主要依赖（精确依赖树见 pnpm-lock.yaml）：
+• Three.js 0.170.0
+• @mediapipe/tasks-vision 0.10.18
+• @huggingface/transformers 3.1.0
+• PeerJS 1.5.4
+• ws 8.23.1（锁文件解析版本）
+• Vite 6.1.0
+• @rollup/wasm-node 4.70.0
+各第三方包许可证、作者声明随安装包提供，应保留这些声明。项目未包含 node_modules。
+
+可选在线资源（未把远程模型权重打入包内）：
+• https://huggingface.co/Xenova/modnet
+• https://huggingface.co/onnx-community/depth-anything-v2-small
+• Google Fonts：DM Sans、Space Grotesk；加载失败回退系统字体。
+• Cloudflare cloudflared：联机启动脚本从官方 GitHub 发布页获取，或使用系统已安装版本。
+
+未在本次交付中为整个项目新增开源许可证；公开仓库用于项目展示和协作；公开可见不等于为全部第三方素材授予新许可。

@@ -1,0 +1,109 @@
+/* Keep the photo arena as the focus; controls stay within reach on phones. */
+button,a,input,select{touch-action:manipulation}
+.mobile-lobby,.mobile-hint{display:none}
+.camera-state-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;min-height:24px;gap:8px}
+.camera-state{font-size:11px;color:#64715e;display:flex;align-items:center;gap:7px}
+.camera-state::before{content:'';width:6px;height:6px;border-radius:50%;background:#829078}
+.camera-state[data-live=true]{color:#8b4c2e}
+.camera-state[data-live=true]::before{background:#bc6137}
+.camera-state-row .text-btn{padding:0;font-size:11px}
+.relay-canvas{display:none;position:absolute;inset:0;width:100%;height:100%}
+.opponent[data-remote=true][data-transport=relay] .relay-canvas{display:block}
+.opponent[data-remote=true][data-transport=relay] .opponent-video{display:none}
+body:has(dialog[open]){overflow:hidden}
+.mobile-settings{color:var(--ink);background:#efefe9;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:0;width:min(600px,100%);max-width:100%;max-height:92vh;max-height:92dvh;position:fixed;inset:auto 0 0;margin:auto auto 0;box-shadow:0 -12px 60px #0003}
+.mobile-settings[open]{display:flex;flex-direction:column}
+.mobile-settings::backdrop{background:#101914a8;backdrop-filter:blur(6px)}
+.mobile-settings-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.mobile-settings h2{font-size:20px}
+.mobile-settings-body{padding:20px;overflow-y:auto;overscroll-behavior:contain}
+.mobile-settings-foot{padding:12px 20px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mobile-settings-foot button{width:100%;min-height:46px}
+.mobile-settings .sidebar{gap:22px}
+.mobile-settings .section-label{font-size:11px;letter-spacing:1px}
+.mobile-settings .mode-switch button{min-height:44px;font-size:14px}
+.mobile-settings .school-list{grid-template-columns:1fr 1fr;gap:8px}
+.mobile-settings .school{padding:12px;gap:10px;min-height:60px}
+.mobile-settings .school strong{font-size:13px}
+.mobile-settings .school small{display:none}
+.mobile-settings .school-check{display:none}
+.mobile-settings .school-desc{text-align:left;font-size:12px}
+.mobile-settings .portrait-btn{width:56px;height:60px}
+.mobile-settings .select-row{font-size:13px}
+.mobile-settings select{font-size:16px;max-width:220px;min-height:44px}
+.mobile-settings .model-status,.mobile-settings .room-note{font-size:12px}
+.mobile-settings .text-btn{min-height:44px;font-size:13px}
+.mobile-settings .room-box{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mobile-settings .room-box input{font-size:20px;margin:0}
+.mobile-settings .room-box .primary,.mobile-settings .room-box .secondary{font-size:14px;min-height:46px;margin:0}
+.mobile-settings .room-note,.mobile-settings .room-code,.mobile-settings #create-room,.mobile-settings #copy-room,.mobile-settings #leave-room{grid-column:1/-1}
+.mobile-settings #invite-link{overflow-wrap:anywhere}
+.mobile-settings .icon-btn{width:44px;height:44px}
+
+@media(max-width:760px),(max-width:1050px) and (max-height:500px){
+  header{height:60px;padding:0 max(14px,env(safe-area-inset-left)) 0 max(14px,env(safe-area-inset-right))}
+  .brand{gap:9px}.brand-mark{width:34px;height:34px;font-size:23px}.brand strong{font-size:22px}.brand small,.version{display:none}
+  .top-actions{gap:7px}.top-actions button{min-height:44px;min-width:44px;font-size:12px}.top-actions .icon-btn{border:0;font-size:25px}
+  .page{padding:10px max(12px,env(safe-area-inset-right)) calc(212px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .intro{margin-bottom:4px}.intro .eyebrow,.intro-right{display:none}.intro h1{font-size:22px;letter-spacing:-.7px}.intro h1 em{color:inherit}
+  .workspace{display:block}
+  .mobile-lobby{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;min-height:50px}
+  .mobile-lobby>div{display:flex;align-items:center;gap:10px;min-width:0}
+  #mobile-mode{font-size:11px;color:#718064;border-right:1px solid #cad2c0;padding-right:10px}
+  #mobile-world{font-size:13px;font-weight:600;white-space:nowrap}
+  #mobile-settings{font-size:12px;min-height:44px;padding:8px 12px;white-space:nowrap;background:#e4e8db}
+  #mobile-settings span{margin-left:8px}
+  .arena{height:clamp(260px,calc(100svh - 410px),420px);border-radius:12px;box-shadow:none}
+  .hud{left:16px;right:16px;top:16px;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:9px}
+  .player-name{font-size:11px;letter-spacing:0;margin-bottom:10px;white-space:nowrap}.player-name small{display:none}
+  .round-display small{font-size:8px;letter-spacing:.5px}.round-display b{font-size:25px;line-height:1.2}.round-display span{font-size:7px;letter-spacing:.4px}
+  .player-hud{min-width:0}.crystals{gap:4px}.crystal{height:7px;flex:1;width:auto;max-width:none}
+  .state-banner{top:75px;font-size:11px;letter-spacing:0;max-width:calc(100% - 20px);white-space:normal;text-align:center;padding:6px 10px;width:max-content}
+  .fighters{inset:105px 0 35px;display:block}
+  .fighter.opponent{position:absolute;inset:-10px 0 0 14%;z-index:1}
+  .avatar-stage{inset:-8px -5px -15px}
+  .fighter.self{position:absolute;left:10px;bottom:9px;width:34%;height:48%;min-height:90px;z-index:2;border:1px solid #85987877;border-radius:9px;background:#213128;box-shadow:0 3px 12px #0003}
+  .self-video,.pose-canvas{object-fit:cover}
+  .fighter.self::after,.fighter-label,.corner-label,.vs{display:none}
+  .fighter.self::before{content:'你 / 演示';position:absolute;top:6px;left:7px;font-size:9px;z-index:5;background:#18251dcc;padding:2px 5px;border-radius:3px;color:#dfebd5}
+  .fighter.self[data-camera=true]::before{content:'你 / 实时'}
+  .self-placeholder{mask-image:none}
+  .stance-tag{font-size:12px;bottom:12px;padding:6px 13px}
+  .self .stance-tag{bottom:5px;font-size:10px;padding:3px 8px;border-radius:5px;max-width:98%}
+  .fog span{font-size:11px;letter-spacing:1px}.fog b{font-size:44px}
+  .arena-footer{padding:10px 12px;font-size:10px;letter-spacing:0;justify-content:center;height:35px}
+  #render-label{display:none}
+  .gameover{inset:105px 0 35px;gap:9px}.gameover h2{font-size:29px}.gameover p{font-size:11px}.gameover .primary{min-height:44px;margin-top:3px}.gameover .eyebrow{font-size:8px}
+  .mobile-hint{display:block;font-size:11px;line-height:1.7;color:#6c795f;padding:10px 2px 0;max-width:38em}
+  .duel-input{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:9px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#efefe9f5;backdrop-filter:blur(14px);border-top:1px solid #cdd5c4;box-shadow:0 -5px 20px #20361b08}
+  .camera-state-row{margin:0 0 8px;min-height:22px}.camera-state{font-size:11px}.camera-state-row .text-btn{min-height:24px;padding:0 8px}
+  .controls{margin:0;gap:7px}.move{padding:10px;min-height:62px;border-radius:10px;gap:3px;background:#fafbf5}.move kbd,.move-gesture{display:none}
+  .move strong{font-size:16px}.move small{font-size:11px;margin-top:3px;color:#748365}.move .move-icon{font-size:21px}.move.active{background:#dce9c6;border:2px solid #76914f;padding:9px}
+  .playbar{margin-top:9px}.playbar-note{display:none}.playbar-actions{display:grid;grid-template-columns:1fr 1fr 1.15fr;width:100%;gap:7px}
+  .playbar-actions button{min-height:44px;font-size:12px;padding:9px 4px;border-radius:9px}
+  .log{margin-top:8px;font-size:10px;overflow-x:auto;padding-bottom:6px;min-height:18px;gap:12px}.log:empty{display:none}
+  .bottom-info{margin-top:14px;padding-top:8px;gap:0;display:block}.rule-chain{flex-wrap:wrap;gap:6px;font-size:10px;justify-content:center}.rule-chain .text-btn{min-height:44px;padding:8px;font-size:11px}.footnote{display:none}
+  .toast{bottom:calc(190px + env(safe-area-inset-bottom));font-size:12px;width:max-content;max-width:90vw}
+  .tutorial{padding:16px;width:calc(100% - 24px);max-height:92dvh;border-radius:14px;overscroll-behavior:contain}
+  .tutorial .icon-btn{width:44px;height:44px;flex-shrink:0}.dialog-top{margin-bottom:5px}.dialog-top .eyebrow{font-size:8px;letter-spacing:1px}
+  .tutorial h2{font-size:23px;line-height:1.35}.tutorial>.muted{font-size:12px}.tutorial-animation{margin-top:12px}
+  .tutorial-dots{margin:8px 0;gap:7px}.tutorial-dots button{min-height:44px;font-size:12px;padding:8px 12px}
+  .calibration{gap:10px;padding:10px}.calibration>canvas{width:72px;height:90px;object-fit:cover}.calibration>div{min-width:0}.calibration b{font-size:12px}.calibration .small{font-size:11px}
+  .calibration-badges{flex-wrap:wrap;gap:4px;margin:5px 0}.calibration-badges span{font-size:9px;padding:4px}.calibration .calibrate{min-height:44px;font-size:12px}
+  .dialog-actions{position:sticky;bottom:-16px;padding:12px 0 4px;margin-top:4px;background:#f1f2e9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.dialog-actions button{min-height:48px;font-size:12px;padding:10px 5px}
+  .privacy-note{font-size:10px;line-height:1.7;margin-top:10px}.details p{font-size:13px}.details table{font-size:11px}.details td,.details th{padding:8px 4px}
+}
+@media(max-width:1050px) and (max-height:500px) and (orientation:landscape){
+  header{height:48px}.page{padding-top:5px;padding-bottom:15px}.intro,.mobile-hint,.bottom-info,.log{display:none}
+  .arena-shell{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:8px 12px}
+  .mobile-lobby{grid-column:1/-1;margin:0;min-height:44px}.arena{height:calc(100svh - 117px);min-height:235px;grid-row:2;grid-column:1}
+  .duel-input{position:static;grid-row:2;grid-column:2;padding:10px;border:1px solid #cdd5c4;border-radius:12px;box-shadow:none}
+  .playbar-actions{grid-template-columns:1fr 1fr}#start-btn{grid-column:1/-1}
+  .move{padding:8px 5px;min-height:65px}.move.active{padding:7px 4px}.move strong{font-size:14px}.move small{font-size:10px}.move .move-icon{display:none}
+  .camera-state-row{margin-bottom:12px}.toast{bottom:16px}.fighters{inset:95px 0 30px}.arena-footer{height:30px;padding:7px}.state-banner{top:68px}.hud{top:12px}.gameover{inset:95px 0 30px}.gameover h2{font-size:22px}.gameover .eyebrow{display:none}
+}
+@media(max-width:760px){.player-name>span{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:760px) and (max-height:660px) and (orientation:portrait){
+  header{height:52px}.intro{display:none}.page{padding-top:8px}.mobile-lobby{min-height:44px;margin-bottom:7px}
+  .gameover .eyebrow{display:none}.gameover{gap:6px}
+}

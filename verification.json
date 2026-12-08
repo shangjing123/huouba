@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-07",
+  "unitTests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "productionBuild": "passed",
+  "launcher": "Historical check: local room server at 127.0.0.1:8770; start on the receiving machine",
+  "browserVerified": [
+    "tutorial",
+    "AI full match and game over",
+    "five school controls",
+    "two built-in portraits",
+    "MediaPipe local image inference: 33 landmarks",
+    "MODNet matting + Depth Anything V2 completed in production build; rendered portrait visually verified",
+    "public HTTPS/WSS pairing and frame delivery",
+    "public full match 5:0 / 0:5",
+    "public rematch and simultaneous knockout draw",
+    "opponent departure notice"
+  ],
+  "notVerified": [
+    "second physical computer: explicitly excluded from acceptance by user",
+    "physical webcam capture: browser permission request not completed",
+    "physical iPhone / Android devices, mobile camera inference and background networking"
+  ],
+  "sourceFiles": [
+    "src/main.js",
+    "src/style.css",
+    "src/ui/OnboardingOverlay.js",
+    "src/core/GameStateMachine.js",
+    "src/core/AIOpponent.js",
+    "src/core/CombatResolver.js",
+    "src/network/PeerManager.js",
+    "src/render/VFXEngine.js",
+    "src/render/CosplayRenderer.js",
+    "src/render/Avatar3DBuilder.js",
+    "src/vision/CameraManager.js",
+    "src/vision/PoseClassifier.js",
+    "src/audio/SoundSynth.js",
+    "src/mobile.css",
+    "src/ui/MobileLobby.js",
+    "tests/camera.test.js"
+  ],
+  "version": "1.1.0",
+  "networkVerification": {
+    "transport": "HTTPS/WSS relay over real public Cloudflare tunnel",
+    "browserClients": 2,
+    "physicalComputers": 1,
+    "firstMatch": {
+      "rounds": 3,
+      "hostHP": [
+        5,
+        0
+      ],
+      "guestHP": [
+        0,
+        5
+      ]
+    },
+    "rematch": {
+      "rounds": 5,
+      "hostHP": [
+        0,
+        0
+      ],
+      "guestHP": [
+        0,
+        0
+      ],
+      "result": "both show draw"
+    },
+    "videoFramesReceived": {
+      "host": 670,
+      "guest": 777
+    },
+    "observedRoundTripMs": "921–2745",
+    "disconnectNotice": "passed",
+    "camera": "permission request remained pending; canceled by navigation; physical webcam video not verified",
+    "notes": "No fake networking, no mocked WebSocket in integration test. Browser actions used simulated poses and generated sample imagery.",
+    "rejoin": "passed: new public room, host received 62 frames, guest 63 frames",
+    "acceptanceScope": "用户确认：没有第二台可控设备，按公网双端测试交付并注明范围",
+    "stabilityCheck": {
+      "passed": true,
+      "durationMs": 35000,
+      "framesReceived": [
+        198,
+        205
+      ],
+      "roundTripMs": [
+        2304,
+        2049
+      ],
+      "protocolRounds": 3
+    }
+  },
+  "launchersVerified": [
+    "launch.py --no-open: reused running room server",
+    "launch_online.py --no-open: HTTPS relay health check passed"
+  ],
+  "status": "accepted public two-client scope passed",
+  "mobileVerification": {
+    "viewportMethod": "same-origin fixed-size iframe in desktop browser; native viewport emulation unavailable",
+    "sizes": [
+      "390x844",
+      "360x740",
+      "320x568",
+      "844x390",
+      "1280x800"
+    ],
+    "cameraShutdown": "both pre-existing game pages: srcObject null; no real camera used during this iteration",
+    "cameraLifecycleTests": "cancel pending permission, late resolution cleanup, cancellation during play/model load, permission timeout, disposal",
+    "touchTargets": "main controls >=44 CSS px",
+    "flows": [
+      "school switching in settings sheet",
+      "three move controls",
+      "AI match to game over",
+      "onboarding modal",
+      "desktop sidebar restored after resizing",
+      "public WSS two-client match with direct-canvas video"
+    ],
+    "publicMatch": {
+      "room": "3676",
+      "rounds": 3,
+      "hostHP": [
+        5,
+        0
+      ],
+      "guestHP": [
+        0,
+        5
+      ],
+      "receivedFrames": [
+        135,
+        163
+      ],
+      "observedRTTMs": [
+        884,
+        1123
+      ]
+    },
+    "physicalMobileTest": false
+  },
+  "previousDevelopmentVersion": "2.2.0",
+  "releaseDate": "2026-12-08",
+  "releaseVerification": {
+    "date": "2026-12-08",
+    "version": "1.0.0",
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "cleanInstall": "passed: separate directory, frozen lockfile, offline package store; no original node_modules copied",
+    "tests": {
+      "passed": 14,
+      "failed": 0
+    },
+    "build": "passed; every dist file hash matches the workspace production build",
+    "httpSmoke": "passed: built entry, JS/CSS, bundled model/WASM, mobile preview and relay configuration",
+    "launcherRegression": "passed: fresh .runtime creation with mocked preinstalled cloudflared; no public tunnel started",
+    "camera": "never opened during packaging",
+    "scope": "source transfer and local release checks; no repeat physical-device or public-network acceptance"
+  },
+  "historicalBaselineVersion": "1.0.0",
+  "pagesIteration": {
+    "date": "2026-12-08",
+    "tests": {
+      "passed": 18,
+      "failed": 0
+    },
+    "build": "production and project-subpath Pages builds passed",
+    "browser": [
+      "desktop introduction",
+      "360px iframe introduction and API dialog",
+      "API save, reload, masked display and clear",
+      "360px game settings and stacked API dialog",
+      "AI automatic match completed in 6 rounds at 3:0",
+      "Pages multiplayer limitation notice"
+    ],
+    "camera": "all inspected video elements have no stream; no webcam opened",
+    "deployment": "pending"
+  }
+}

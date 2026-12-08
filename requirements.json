@@ -1,0 +1,35 @@
+{
+  "source": "User-confirmed gameplay specification; see AI_HANDOFF.md",
+  "sourceTitle": "AGENTS.md — 《幻想具象化对决（Pose-to-Power）》完整开发执行规范",
+  "readDate": "2026-12-07",
+  "scope": [
+    "Vite + vanilla JS",
+    "5 HP",
+    "3s blind selection",
+    "1.8s reveal",
+    "16-cell deterministic combat matrix",
+    "upper-body pose recognition with EMA and 250ms lock",
+    "5 fantasy schools",
+    "procedural costumes and effects",
+    "photo depth avatar with offline fallback",
+    "AI strategies",
+    "PeerJS P2P rooms + video",
+    "three-scene animated tutorial",
+    "Web Audio",
+    "Node + WSS compatibility relay and temporary HTTPS entry",
+    "mobile portrait/landscape layout and touch input",
+    "explicit camera shutdown and background stop",
+    "GitHub Pages introduction and single-player subpage",
+    "reserved browser-only API configuration"
+  ],
+  "implementationDecisions": [
+    "保留旧互欧巴 Demo，新版以互欧巴 · Pose-to-Power 展示",
+    "联机采用 SHA-256 承诺/揭示，禁止收看对方明文招式后改变己方招式",
+    "姿态推断补充关键点可见度和静止垂臂排除，避免正常站立被判为体术",
+    "确认可用的 ONNX 深度模型使用 onnx-community/depth-anything-v2-small",
+    "无摄像头时提供按钮、1/2/3 快捷键与自动演示，明确标记为模拟输入",
+    "联机需要信令服务和可连通网络，跨设备摄像头需要 HTTPS；不承诺所有 NAT 环境无需 TURN 即可连接",
+    "用户明确授权 Cloudflare 中继；因没有第二台可控设备，按真实公网双端、演示输入测试交付，并注明未实测两台实体电脑。"
+  ],
+  "releaseVersion": "1.1.0"
+}

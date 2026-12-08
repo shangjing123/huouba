@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveCombat,POSES} from '../src/core/CombatResolver.js';
+import {GameStateMachine} from '../src/core/GameStateMachine.js';
+import {PoseClassifier,demoLandmarks} from '../src/vision/PoseClassifier.js';
+import {AIOpponent} from '../src/core/AIOpponent.js';
+const expected=[[[1,1],[0,2],[1,0],[0,1]],[[2,0],[1,1],[0,2],[0,2]],[[0,1],[2,0],[0,0],[0,0]],[[1,0],[2,0],[0,0],[0,0]]];
+test('16 格结算均符合规范，交换玩家后结果严格对称',()=>{POSES.forEach((a,i)=>POSES.forEach((b,j)=>{const r=resolveCombat(a,b),s=resolveCombat(b,a);assert.deepEqual([r.selfDamage,r.enemyDamage],expected[i][j]);assert.equal(r.selfDamage,s.enemyDamage);}));assert.throws(()=>resolveCombat('invalid','IDLE'));});
+test('状态机只锁定一次，揭晓后扣血并可正常结束为平局',()=>{let now=0;const events=[];const g=new GameStateMachine((t,s)=>events.push([t,s]),()=>now);g.start();assert.equal(g.state,'COUNTDOWN');now=3000;g.update();g.update();assert.equal(events.filter(e=>e[0]==='lock').length,1);for(let i=0;i<5;i++){assert.equal(g.reveal('STRIKE','STRIKE'),true);assert.equal(g.reveal('ULTIMATE','IDLE'),false);now+=1800;g.update();if(i<4){now+=450;g.update();assert.equal(g.state,'WAITING');g.beginRound();now+=3000;g.update();}}assert.equal(g.state,'GAME_OVER');assert.deepEqual(g.hp,[0,0]);g.reset();now+=10000;g.update();assert.equal(g.state,'LOBBY');});
+test('姿态识别四种姿态，并排除自然垂臂',()=>{for(const pose of POSES){const c=new PoseClassifier();assert.equal(c.classify(demoLandmarks(pose),0).pose,pose);}const c=new PoseClassifier();const p=demoLandmarks('STRIKE');p[15].visibility=.1;assert.equal(c.classify(p,0).pose,'IDLE');});
+test('最后 250ms 非待机多数决，旧动作不能滞留，平票采用最近动作',()=>{const c=new PoseClassifier();c.push('STRIKE',0);assert.equal(c.lock(300),'IDLE');c.push('STRIKE',400);c.push('IDLE',410);c.push('SHIELD',420);assert.equal(c.lock(430),'SHIELD');c.push('STRIKE',440);assert.equal(c.lock(450),'STRIKE');c.classify(null,800);assert.equal(c.lock(800),'IDLE');});
+test('读招 AI 只观察已经结束的回合，并使用克制动作',()=>{const ai=new AIOpponent();ai.style='adaptive';ai.observe('ULTIMATE');ai.observe('ULTIMATE');assert.equal(ai.choose(()=>.1),'STRIKE');assert.deepEqual(ai.history,['ULTIMATE','ULTIMATE']);ai.reset();assert.deepEqual(ai.history,[]);ai.style='aggressive';assert.equal(ai.choose(()=>.3),'STRIKE');});

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efefe9"><meta name="description" content="互欧巴：让真实动作变成幻想招式。支持体感、触控与 AI 对战的开源协作项目。">
+<title>互欧巴 — 你的动作，就是必杀技</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='14' fill='%2319231e'/%3E%3Ctext x='9' y='35' font-size='32' fill='%23d1f36b'%3E互%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./shared/ui/api-settings.css">
+<script type="module" src="./site.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./" aria-label="互欧巴首页"><span class="brand-mark">互</span><strong>互欧巴</strong></a><nav aria-label="主导航"><a href="#how">玩法</a><a href="#collaborate">一起开发</a><button class="api-open" type="button">API 设置</button><a class="nav-play" href="./play/">进入试玩 ↗</a></nav></header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="release"><span></span> 1.1 共享开发版</div><h1>你的动作，<br>就是必杀技。</h1><p class="lead">一台摄像头，三个招式。<br>把客厅变成擂台，把下一秒留给想象。</p><div class="hero-actions"><a class="button primary" href="./play/">立即试玩 <span>↗</span></a><a class="button secondary repo-link" href="https://github.com/shangjing123/huouba">查看 GitHub 源码</a></div><p class="no-camera">不打开摄像头，也能触控或自动演示。</p><div class="hero-facts"><div><b>3<span>秒</span></b><small>盲选与博弈</small></div><div><b>5<span>点</span></b><small>生命，决出胜负</small></div><div><b>5<span>种</span></b><small>幻想流派</small></div></div></div>
+  <div class="hero-visual" aria-label="对战画面示意，使用内置演示肖像">
+    <div class="arena-top"><div><span>你</span><i class="hp green"></i></div><b>VS</b><div class="opponent-name"><span>幻想对手</span><i class="hp purple"></i></div></div>
+    <div class="arena-note">真实的你，想象中的力量。</div>
+    <div class="opponent-art"><img src="./assets/studio.jpg" alt="由真人肖像构建的游戏对手" fetchpriority="high"><span class="crown" aria-hidden="true">ϟ</span><div class="power-ring" aria-hidden="true"></div></div>
+    <div class="self-preview"><img src="./assets/camera.png" alt="未开启摄像头时的内置演示人物"><span>你 / 演示画面</span></div>
+    <div class="skill-label"><span>ϟ</span> 武道气功 <small>大招 · 击穿护盾</small></div>
+    <div class="scene-caption"><span>对战画面示意</span><span>摄像头未开启</span></div>
+  </div>
+</section>
+<div class="school-band" aria-label="五种流派"><span>选择你的想象</span><b>✦ 木叶忍者</b><b>✧ 霍格沃茨</b><b>⌁ 伟大航路</b><b>◈ 光之巨人</b><b>ϟ 武道气功</b></div>
+<section id="how" class="how-section">
+  <div class="section-head"><div class="section-number">01</div><div><h2>身体出招，心里过招。</h2><p>不是谁动得快，而是谁猜中下一招。</p></div><a href="./play/">去试一回合 ↗</a></div>
+  <div class="moves"><article><span class="move-symbol">↗</span><h3>体术</h3><p>伸臂出拳</p><div>打断大招 <span>−2</span></div></article><article><span class="move-symbol">✦</span><h3>大招</h3><p>胸前合掌</p><div>击穿护盾 <span>−2</span></div></article><article><span class="move-symbol">◈</span><h3>护盾</h3><p>屈臂举手</p><div>反震体术 <span>−1</span></div></article></div>
+  <ol class="round-flow"><li><b>藏招</b><span>3 秒内选择动作，双方画面遮蔽。</span></li><li><b>锁定</b><span>倒计时结束，锁定最后的有效招式。</span></li><li><b>揭晓</b><span>特效与伤害同时结算，进入下一回合。</span></li></ol>
+</section>
+<section class="ways-section"><div class="section-head"><div class="section-number">02</div><div><h2>想怎么上场，都可以。</h2><p>先用一场演示，找到你的节奏。</p></div></div><div class="ways-grid"><article><span class="way-label">现在就玩</span><h3>打开网页，<br>一键进入 AI 擂台。</h3><p>手机触控、电脑按键，或点击“自动演示”。主动开启摄像头后，才会切换到体感操作。</p><a class="button primary" href="./play/">单机在线试玩 ↗</a></article><article><span class="way-label">约朋友对战</span><h3>分享一个房间，<br>各自站上擂台。</h3><p>完整源码包含 Node 联机中继。运行服务后分享 HTTPS 邀请链接，即可同步画面与出招。</p><p class="service-note">GitHub Pages 托管介绍页和单机试玩；双人联机需另行运行中继服务。</p><a class="text-link" href="https://github.com/shangjing123/huouba#开发与联机">查看联机启动说明 ↗</a></article></div></section>
+<section id="collaborate" class="collaboration-section"><div class="section-head"><div class="section-number">03</div><div><h2>这个项目，一起往前改。</h2><p>GitHub 是共享源码库，也是每次迭代的起点。</p></div></div><div class="collaboration-grid"><div><p class="collaboration-intro">把新招式、新角色、新想法，<br>接着做下去。</p><p>源代码、模型素材、测试和 AI 接手文档都在仓库。你可以自己改，也可以让其他 AI 从同一个版本继续开发。</p><a class="button secondary repo-link" href="https://github.com/shangjing123/huouba">进入共享仓库 ↗</a></div><ol class="contribute-steps"><li><span>1</span><div><h3>拉取最新版本</h3><code>git clone https://github.com/shangjing123/huouba.git</code></div></li><li><span>2</span><div><h3>修改并验证</h3><p>先读 AI_HANDOFF.md，再运行测试与构建。</p></div></li><li><span>3</span><div><h3>提交改进</h3><p>Fork 后发起 Pull Request，合并后更新公开网页。有写入权限的协作者可直接推送分支。</p></div></li></ol></div></section>
+<section class="config-section"><div><span class="way-label">为下一步留好入口</span><h2>你的模型，你的 API Key。</h2><p>接口地址、Key 和模型名称都可以先配置。当前保存后只留在你的浏览器，尚未接入模型调用。</p></div><button class="button primary api-open" type="button">填写 API 配置 ↗</button></section>
+<section class="project-status"><h2>当前进度</h2><p>已完成规则对战、手机布局和公网双端测试。画面属于轻量 Demo 品质；实体手机摄像头、低延迟联机和完整骨骼角色仍待后续验证与开发。</p><a href="https://github.com/shangjing123/huouba/blob/main/AI_HANDOFF.md">阅读接手指南 ↗</a></section>
+</main>
+<footer><a class="brand" href="./"><span class="brand-mark">互</span><strong>互欧巴</strong></a><p>让真实动作，走进想象。</p><div><a class="repo-link" href="https://github.com/shangjing123/huouba">GitHub</a><a href="./play/">试玩</a><a href="#collaborate">参与开发</a></div></footer>
+</body></html>

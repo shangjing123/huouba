@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+*.log
+
+.runtime/
+__pycache__/
+
+.pages-build/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.pem
+*.key

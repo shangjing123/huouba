@@ -1,0 +1,18 @@
+import {cp, mkdir, rm, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const output=path.join(root,'.pages-build');
+await rm(output,{recursive:true,force:true});
+const build=spawnSync(process.execPath,['node_modules/vite/bin/vite.js','build','--mode','pages','--base','./','--outDir','.pages-build/play'],{cwd:root,stdio:'inherit'});
+if(build.status!==0)process.exit(build.status||1);
+for(const file of ['index.html','site.css','site.js'])await cp(path.join(root,'site',file),path.join(output,file));
+await mkdir(path.join(output,'shared/ui'),{recursive:true});
+await mkdir(path.join(output,'shared/config'),{recursive:true});
+await mkdir(path.join(output,'assets'),{recursive:true});
+for(const file of ['APISettings.js','api-settings.css'])await cp(path.join(root,'src/ui',file),path.join(output,'shared/ui',file));
+await cp(path.join(root,'src/config/APISettingsStore.js'),path.join(output,'shared/config/APISettingsStore.js'));
+for(const file of ['studio.jpg','camera.png'])await cp(path.join(root,'public/portraits',file),path.join(output,'assets',file));
+await writeFile(path.join(output,'.nojekyll'),'');
+console.log('GitHub Pages output: .pages-build/ (introduction) and .pages-build/play/ (single-player demo)');
