@@ -175,6 +175,6 @@
       "Pages multiplayer limitation notice"
     ],
     "camera": "all inspected video elements have no stream; no webcam opened",
-    "deployment": "pending"
+    "deployment": "Live deployment results are recorded in GitHub Actions and the v1.1.0 release notes"
   }
 }
